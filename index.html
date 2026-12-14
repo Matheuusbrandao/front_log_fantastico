@@ -1481,7 +1481,7 @@ function PortalPager({page,note}){
         h("button",{"aria-label":"Próxima",disabled:index===count-1,onClick:()=>go(index+1)},portalIcon("right"))));
 }
 
-function ge({status:e}){let t=e===`Com ocorrência`?`bg-red-500`:e===`Em trânsito`?`bg-blue-500`:e===`Aguardando carregamento`?`bg-amber-500`:e===`Entregue`?`bg-emerald-500`:`bg-slate-500`;return(0,x.jsxs)(`span`,{className:`inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${me[e]}`,children:[(0,x.jsx)(`span`,{className:`h-1.5 w-1.5 rounded-full ${t}`}),e]})}function MonitoringDrawer({ order, tracking, routeVersion, onStopsChange, incidentRecords, invoiceStatuses, notificationRules, returnEmailRecipient, simulateEmailFailure, onClose, onInvoiceStatusChange, onCreateIncident, onUpdateIncident, onDeleteIncident, onEditOrder, onDeleteOrder, initialTab, onNotificationRuleChange, onReturnEmailRecipientChange, onSimulateEmailFailureChange, onAddReturn, onRetryReturn, }) {
+function ge({status:e}){let t=e===`Com ocorrência`?`bg-red-500`:e===`Em trânsito`?`bg-blue-500`:e===`Aguardando carregamento`?`bg-amber-500`:e===`Entregue`?`bg-emerald-500`:`bg-slate-500`;return(0,x.jsxs)(`span`,{className:`inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${me[e]}`,children:[(0,x.jsx)(`span`,{className:`h-1.5 w-1.5 rounded-full ${t}`}),e]})}function MonitoringDrawer({ order, tracking, routeVersion, onStopsChange, incidentRecords, invoiceStatuses, notificationRules, returnEmailRecipient, simulateEmailFailure, onClose, onInvoiceStatusChange, onCreateIncident, onUpdateIncident, onDeleteIncident, onEditOrder, onDeleteOrder, onCommentsChange, initialTab, onNotificationRuleChange, onReturnEmailRecipientChange, onSimulateEmailFailureChange, onAddReturn, onRetryReturn, }) {
     const React = b;
     const { useState, useEffect } = React;
     const Icon = O;
@@ -1490,6 +1490,20 @@ function ge({status:e}){let t=e===`Com ocorrência`?`bg-red-500`:e===`Em trânsi
     const urgencyOptions = ["Leve", "Média", "Alta"];
     const deliveryStatuses = ["EM ROTA", "NO CLIENTE", "REAGENDADO", "NÃO EFETUADA", "ENTREGA CONCLUÍDA"];
     const [tab, setTab] = useState(initialTab ?? "transporte");
+    const [commentText, setCommentText] = useState("");
+    const comments = Array.isArray(order.comments) ? order.comments : [];
+    const addComment = (event) => {
+        event.preventDefault();
+        const text = commentText.trim();
+        if (!text || readOnly)
+            return;
+        onCommentsChange([...(comments), {
+            id: `COM-${Date.now()}`,
+            text,
+            createdAt: new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date()),
+        }]);
+        setCommentText("");
+    };
     const [showIncidentForm, setShowIncidentForm] = useState(false);
     const [showIncidentDetails, setShowIncidentDetails] = useState(false);
     const occurrences = monitorIncidents(incidentRecords);
@@ -1650,7 +1664,7 @@ function ge({status:e}){let t=e===`Com ocorrência`?`bg-red-500`:e===`Em trânsi
                             order.time)),
                     React.createElement("button", { onClick: onClose, className: "rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-50", "aria-label": "Fechar detalhes" },
                         React.createElement(Icon, { name: "close", className: "h-5 w-5" })))),
-            React.createElement("div", { className: "portal-monitor-tabs flex border-b border-slate-200 px-5 sm:px-7" }, [["transporte", "Dados do transporte"], ["notas", `Notas fiscais (${order.invoices})`], ["documentos", "Documentos"], ["incidentes", "Ocorrências"]].map(([id, label]) => (React.createElement("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => setTab(id), className: `border-b-2 px-3 py-4 text-xs font-semibold transition first:pl-0 ${tab === id ? "border-blue-600 text-blue-700" : "border-transparent text-slate-500 hover:text-slate-800"}` }, label)))),
+            React.createElement("div", { className: "portal-monitor-tabs flex border-b border-slate-200 px-5 sm:px-7" }, [["transporte", "Dados do transporte"], ["notas", `Notas fiscais (${order.invoices})`], ["documentos", "Documentos"], ["incidentes", "Ocorrências"], ["comentarios", "Comentários"]].map(([id, label]) => (React.createElement("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => setTab(id), className: `border-b-2 px-3 py-4 text-xs font-semibold transition first:pl-0 ${tab === id ? "border-blue-600 text-blue-700" : "border-transparent text-slate-500 hover:text-slate-800"}` }, label)))),
             React.createElement("div", { className: tracking ? "tracking-order-body" : "flex-1 overflow-y-auto p-5 sm:p-7" },
                 tab === "transporte" && (React.createElement("div", { className: tracking ? "tracking-transport" : "space-y-6" },
                     React.createElement("div", { className: "grid grid-cols-2 gap-3" },
@@ -1976,6 +1990,23 @@ function ge({status:e}){let t=e===`Com ocorrência`?`bg-red-500`:e===`Em trânsi
                             React.createElement(Icon, { name: "shield", className: "h-6 w-6" })),
                         React.createElement("p", { className: "mt-4 text-sm font-bold text-slate-800" }, "Nenhuma ocorr\u00EAncia registrada"),
                         React.createElement("p", { className: "mx-auto mt-1 max-w-[280px] text-xs leading-relaxed text-slate-500" }, "Esta opera\u00E7\u00E3o segue sem ocorr\u00EAncias reportadas at\u00E9 o momento."))) : null))),
+            tab === "comentarios" && React.createElement("div", { className: "space-y-4" },
+                React.createElement("div", null,
+                    React.createElement("h3", { className: "text-sm font-bold text-slate-900" }, "Comentários da ordem"),
+                    React.createElement("p", { className: "mt-1 text-xs text-slate-500" }, "Registre atualizações e observações sobre esta operação.")),
+                !readOnly && React.createElement("form", { onSubmit: addComment, className: "rounded-xl border border-slate-200 p-4" },
+                    React.createElement("label", { className: "block" },
+                        React.createElement("span", { className: "mb-1.5 block text-[10px] font-semibold text-slate-600" }, "Novo comentário"),
+                        React.createElement("textarea", { value: commentText, onChange: (event) => setCommentText(event.target.value), required: true, maxLength: 500, rows: 3, placeholder: "Escreva uma atualização sobre a ordem", className: "w-full resize-none rounded-lg border border-slate-200 px-3 py-2.5 text-xs leading-relaxed text-slate-700 outline-none focus:border-blue-500" })),
+                    React.createElement("div", { className: "mt-3 flex items-center justify-between gap-3" },
+                        React.createElement("span", { className: "text-[10px] text-slate-400" }, `${commentText.length}/500`),
+                        React.createElement("button", { type: "submit", className: "rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white" }, "Adicionar comentário"))),
+                comments.length === 0 ? React.createElement("div", { className: "rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-10 text-center" },
+                    React.createElement("p", { className: "text-sm font-semibold text-slate-700" }, "Nenhum comentário registrado"),
+                    React.createElement("p", { className: "mt-1 text-xs text-slate-500" }, "Os comentários adicionados aparecerão nesta lista.")) :
+                    React.createElement("div", { className: "space-y-3" }, [...comments].reverse().map((comment) => React.createElement("article", { key: comment.id, className: "rounded-xl border border-slate-200 p-4" },
+                        React.createElement("p", { className: "whitespace-pre-wrap text-xs leading-relaxed text-slate-700" }, comment.text),
+                        React.createElement("p", { className: "mt-2 text-[10px] font-medium text-slate-400" }, comment.createdAt))))),
             !readOnly && React.createElement("footer", { className: "flex items-center justify-between border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-7" },
                 React.createElement("button", { type: "button", className: "portal-control portal-danger", onClick: () => onDeleteOrder(order) }, "Excluir ordem"),
                 React.createElement("button", { type: "button", className: "portal-control portal-primary", onClick: () => onEditOrder(order) }, "Editar ordem e notas fiscais")));
@@ -2037,6 +2068,19 @@ function renderOrderDetails(order, onClose, tracking) {
     return b.createElement(MonitoringDrawer, {
         key: id, order, onClose, tracking, routeVersion, onStopsChange: refreshRoute,
         onEditOrder: setOrderEditor, onDeleteOrder: deleteOrder,
+        onCommentsChange: comments => {
+            const next = orders.map(entry => entry.id === id ? { ...entry, comments } : entry);
+            try {
+                localStorage.setItem("fantastico.monitoring.orders", JSON.stringify(next));
+            }
+            catch {
+                window.alert("Não foi possível salvar o comentário.");
+                return;
+            }
+            setOrders(next);
+            if (c?.id === id)
+                l({ ...c, comments });
+        },
         incidentRecords: readOnly ? [] : v[id],
         invoiceStatuses: readOnly ? {} : g[id] ?? {},
         onInvoiceStatusChange: (invoice, status) => _(current => ({
