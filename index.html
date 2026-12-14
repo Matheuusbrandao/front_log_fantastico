@@ -138,7 +138,7 @@ function loadTrackingMap() {
     return trackingMapLibrary;
 }
 
-function TrackingMap({ result, activeStop }) {
+function TrackingMap({ result, activeStop, onSelectVehicle }) {
     const host = b.useRef(null);
     const markers = b.useRef([]);
     const [error, setError] = b.useState(false);
@@ -158,11 +158,15 @@ function TrackingMap({ result, activeStop }) {
                 interactive: false, style: { color: "#526d7f", weight: 2, fill: false },
             }).addTo(map);
             const points = [];
-            const add = (coordinates, label, color, showLabel = false) => {
+            const add = (coordinates, label, color, showLabel = false, onSelect) => {
                 if (!trackingPointInSP(coordinates)) return null;
                 points.push(coordinates);
-                const popup = document.createElement("span");
-                popup.textContent = label;
+                const popup = document.createElement(onSelect ? "button" : "span");
+                popup.textContent = onSelect ? label + " · Ver rota" : label;
+                if (onSelect) {
+                    popup.type = "button";
+                    popup.addEventListener("click", onSelect);
+                }
                 return L.circleMarker(coordinates, { radius: 8, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1 })
                     .addTo(map).bindPopup(popup).bindTooltip(() => {
                         const text = document.createElement("span");
@@ -193,7 +197,10 @@ function TrackingMap({ result, activeStop }) {
             markers.current = result.stops.map((stop, index) =>
                 add(stop.coordinates, result.vehicles ? stop.city : (index + 1) + ". " + stop.city, "#2563eb", true));
             const vehicles = result.vehicles ?? [result];
-            for (const vehicle of vehicles) add(vehicle.position?.coordinates, "Veículo " + vehicle.plate, "#047857");
+            for (const vehicle of vehicles) {
+                add(vehicle.position?.coordinates, "Veículo " + vehicle.plate, "#047857", false,
+                    onSelectVehicle ? () => onSelectVehicle(vehicle.plate) : undefined);
+            }
             if (points.length && !result.vehicles) map.fitBounds(L.latLngBounds(points), { padding: [28, 28], maxZoom: 13 });
         }).catch(() => { if (!disposed) setError(true); });
         return () => {
@@ -201,7 +208,7 @@ function TrackingMap({ result, activeStop }) {
             markers.current = [];
             map?.remove();
         };
-    }, [result]);
+    }, [result, onSelectVehicle]);
     b.useEffect(() => { markers.current[activeStop]?.openPopup(); }, [activeStop, result]);
     return b.createElement("div", { className: "tracking-map-wrapper" },
         b.createElement("div", { ref: host, className: "tracking-map", "aria-label": "Mapa da rota e das entregas" }),
@@ -249,16 +256,21 @@ function MonitoringTracking({ orders }) {
         setPlate(""); setSearch(null); setOrderId(""); setRemote(null); setMessage(""); setActiveStop(null);
     }
 
-    function findPlate(event) {
-        event.preventDefault();
-        const value = trackingPlate(plate);
-        if (!value) { clearPlate(); return; }
+    const selectVehicle = b.useCallback(value => {
         const candidates = orders.filter(item => trackingPlate(item.plate) === value);
+        setPlate(value);
         setRemote(null);
         setMessage("");
         setActiveStop(null);
         setOrderId(candidates.length === 1 ? candidates[0].id : "");
         setSearch({ plate: value, demo: !endpoint && trackingDemoVehicles.some(vehicle => vehicle.plate === value) });
+    }, [orders, endpoint]);
+
+    function findPlate(event) {
+        event.preventDefault();
+        const value = trackingPlate(plate);
+        if (value) selectVehicle(value);
+        else clearPlate();
     }
 
     b.useEffect(() => {
@@ -341,28 +353,9 @@ function MonitoringTracking({ orders }) {
             (search || plate) && h("button", { type: "button", className: "portal-control", onClick: clearPlate }, "Limpar placa")),
         !search && h("div", { className: "tracking-result" },
             h("p", { role: "status", className: "tracking-status" }, fleetMessage ||
-                (endpoint ? mappedVehicles.length + " de " + fleetView.vehicles.length + " veículos com posição disponível."
-                    : "Demonstração: " + mappedVehicles.length + " veículos simulados. As cidades das OCs também estão listadas. Marcadores locais indicam centros aproximados das cidades.")),
-            h("div", { className: "tracking-layout" },
-                h(TrackingMap, { result: fleetView, activeStop }),
-                h("div", { className: "tracking-deliveries" },
-                    h("h3", null, "Cidades de entrega"),
-                    fleetView.stops.length ? h("ul", null, fleetView.stops.map((stop, index) =>
-                        h("li", { key: stop.city },
-                            h("button", { type: "button", disabled: !trackingPoint(stop.coordinates),
-                                "aria-pressed": activeStop === index, onClick: () => setActiveStop(index) }, stop.city),
-                            !trackingPoint(stop.coordinates) && h("p", null, "Coordenadas pendentes"))))
-                        : h("p", null, "Nenhuma cidade informada."),
-                    h("h3", null, "Veículos"),
-                    fleetView.vehicles.length ? h("ul", null, fleetView.vehicles.map(vehicle => h("li", { key: vehicle.plate },
-                        h("button", { type: "button", onClick: () => {
-                            setPlate(vehicle.plate); setRemote(null); setMessage(""); setActiveStop(null);
-                            const candidates = orders.filter(order => trackingPlate(order.plate) === vehicle.plate);
-                            setOrderId(candidates.length === 1 ? candidates[0].id : "");
-                            setSearch({ plate: vehicle.plate, demo: !endpoint });
-                        } }, vehicle.plate),
-                        !trackingPoint(vehicle.position?.coordinates) && h("p", null, "Sem posição disponível"))))
-                        : h("p", null, "Nenhum veículo recebido do rastreador.")))),
+                (endpoint ? mappedVehicles.length + " veículos com posição em São Paulo."
+                    : "Demonstração: " + mappedVehicles.length + " veículos simulados. Marcadores locais indicam centros aproximados das cidades.")),
+            h(TrackingMap, { result: fleetView, activeStop, onSelectVehicle: selectVehicle })),
         search && h("div", { className: "tracking-result" },
             h("div", { className: "tracking-order-bar" },
                 h("strong", null, search.plate),
@@ -2051,7 +2044,7 @@ body { font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
 .tracking-order-bar > strong { background:#eef4ff; color:#225cc0; padding:6px 10px; border-radius:7px; font-variant-numeric:tabular-nums; }
 .tracking-result { border-top:1px solid #e3ebf1; }
 .tracking-status { margin:8px 0 12px; }
-.tracking-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(230px,1fr); gap:14px; }
+.tracking-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
 .tracking-map-wrapper,.tracking-placeholder { position:relative; isolation:isolate; border:1px solid #d7e2e9; border-radius:10px; overflow:hidden; background:#eef3f6; }
 .tracking-map { min-height:340px; }
 .tracking-map-error { position:absolute; top:12px; left:12px; right:12px; padding:8px; background:#fff; border-radius:8px; }
@@ -2059,13 +2052,11 @@ body { font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
 .tracking-deliveries { min-width:0; border:1px solid #d7e2e9; border-radius:10px; padding:12px; }
 .tracking-deliveries > p { margin-top:8px; }
 .tracking-deliveries ol { list-style:decimal; padding-inline-start:22px; margin:8px 0; }
-.tracking-deliveries ul { margin:5px 0 12px; max-height:200px; overflow-y:auto; }
 .tracking-deliveries li { padding-block:7px; border-bottom:1px solid #e3ebf1; overflow-wrap:anywhere; }
 .tracking-deliveries li button { text-align:left; color:#225cc0; font-weight:700; }
 .tracking-deliveries li button:disabled { color:#183044; cursor:default; }
 .tracking-deliveries li button[aria-pressed="true"] { text-decoration:underline; }
 @media(max-width:767px) {
-    .tracking-layout { grid-template-columns:minmax(0,1fr); }
     .tracking-map { min-height:280px; }
 }
 @media(max-width:480px) {
