@@ -657,16 +657,16 @@ function FleetMaintenance() {
     const alerts = activeVehicles.map(reviewFor);
     const completedServices = visibleServices.filter((service) => service.status === "Concluída");
     const serviceSummary = [
-        ["Serviços na lista", visibleServices.length, "file", "blue"],
-        ["Concluídos na lista", completedServices.length, "check", "green"],
-        ["Em atraso na lista", visibleServices.filter(overdue).length, "alert", "red"],
-        ["Custo das concluídas", money.format(completedServices.reduce((sum, service) => sum + service.cost, 0)), "report", "blue"],
+        ["Serviços na lista", visibleServices.length, "blue"],
+        ["Concluídos na lista", completedServices.length, "green"],
+        ["Em atraso na lista", visibleServices.filter(overdue).length, "red"],
+        ["Custo das concluídas", money.format(completedServices.reduce((sum, service) => sum + service.cost, 0)), "blue"],
     ];
     const vehicleSummary = [
-        ["Veículos ativos", activeVehicles.length, "truck", "blue"],
-        ["Em manutenção", activeVehicles.filter((vehicle) => vehicleStatus(vehicle) === "Em manutenção").length, "settings", "blue"],
-        ["Revisões próximas", alerts.filter((alert) => alert.status === "Próxima").length, "calendar", "amber", "Próxima"],
-        ["Revisões vencidas", alerts.filter((alert) => alert.status === "Vencida").length, "alert", "red", "Vencida"],
+        ["Veículos ativos", activeVehicles.length, "blue"],
+        ["Em manutenção", activeVehicles.filter((vehicle) => vehicleStatus(vehicle) === "Em manutenção").length, "blue"],
+        ["Revisões próximas", alerts.filter((alert) => alert.status === "Próxima").length, "amber", "Próxima"],
+        ["Revisões vencidas", alerts.filter((alert) => alert.status === "Vencida").length, "red", "Vencida"],
     ];
     const hasFilters = Boolean(query || filter || reviewFilter ||
         (view === "services" && (vehicleFilter || typeFilter || hasPeriod)));
@@ -853,12 +853,9 @@ function FleetMaintenance() {
         label,
         child);
     const badge = (name) => React.createElement("span", { className: "fleet-badge", "data-status": name }, name);
-    return React.createElement("main", { className: "fleet" },
+    return React.createElement("main", { className: "fleet fleet-maintenance" },
         React.createElement("header", { className: "fleet-header portal-page-header" },
             React.createElement("div", null,
-                React.createElement("p", { className: "fleet-breadcrumb" },
-                    React.createElement("span", { "aria-hidden": "true" }),
-                    "Log\u00EDstica / Frota"),
                 React.createElement("h1", null, "Manuten\u00E7\u00E3o"),
                 React.createElement("p", null, "Cadastre ve\u00EDculos e acompanhe as manuten\u00E7\u00F5es da frota.")),
             React.createElement("div", { className: "fleet-actions portal-header-actions" },
@@ -866,18 +863,24 @@ function FleetMaintenance() {
                 React.createElement("button", { onClick: () => open("service", {}, vehicleFilter), disabled: !data.vehicles.some((vehicle) => vehicle.status === "Ativo") }, "Nova manuten\u00E7\u00E3o"),
                 React.createElement("button", { className: "fleet-primary", onClick: () => open("service", { status: "Planejada" }, vehicleFilter), disabled: !data.vehicles.some((vehicle) => vehicle.status === "Ativo") }, "Programar manuten\u00E7\u00E3o"))),
         React.createElement("div", { className: "fleet-body" },
-            React.createElement("h2", { className: "fleet-section-title" }, view === "vehicles" ? "Resumo da frota" : "Resumo das manutenções"),
-            React.createElement("div", { className: "fleet-stats" }, (view === "vehicles" ? vehicleSummary : serviceSummary)
-                .map(([title, value, icon, tone, review]) => {
-                const metric = React.createElement(React.Fragment, null,
-                    React.createElement("span", { className: "fleet-metric-icon", "data-tone": tone },
-                        React.createElement(O, { name: icon, className: "h-[18px] w-[18px]" })),
-                    React.createElement("span", { className: "fleet-metric-label" }, title),
-                    React.createElement("strong", null, value));
-                return review ? React.createElement("button", { key: title, type: "button", className: "fleet-metric", "aria-pressed": reviewFilter === review, onClick: () => setReviewFilter(reviewFilter === review ? "" : review) },
-                    metric,
-                    React.createElement(O, { name: "chevron", className: "fleet-metric-chevron" })) : React.createElement("div", { key: title, className: "fleet-metric" }, metric);
-            })),
+            React.createElement("section", { className: "fleet-summary", "aria-labelledby": "fleet-summary-title" },
+                React.createElement("h2", { id: "fleet-summary-title" }, view === "vehicles" ? "Resumo da frota" : "Resumo das manutenções"),
+                React.createElement("div", { className: "fleet-stats" }, (view === "vehicles" ? vehicleSummary : serviceSummary)
+                    .map(([title, value, tone, review]) =>
+                        React.createElement(review ? "button" : "div", {
+                            key: title,
+                            className: "fleet-metric",
+                            "data-tone": tone,
+                            ...(review && {
+                                type: "button",
+                                "aria-pressed": reviewFilter === review,
+                                onClick: () => setReviewFilter(reviewFilter === review ? "" : review),
+                            }),
+                        },
+                        React.createElement("span", { className: "fleet-metric-label" }, title),
+                        React.createElement("strong", null, value),
+                        review && React.createElement(O, { name: "chevron", className: "fleet-metric-chevron", "aria-hidden": "true" }))
+                    ))),
             React.createElement("section", { className: "fleet-card", "aria-label": "Gest\u00E3o da frota" },
                 React.createElement("div", { className: "fleet-toolbar" },
                     React.createElement("div", { className: "fleet-toolbar-heading" },
@@ -1565,6 +1568,52 @@ body { font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
     .portal-monitor-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .portal-monitor-metrics > div:nth-child(odd) { border-inline-start: 0; }
     .portal-monitor-metrics > div:nth-child(n+3) { border-block-start: 1px solid #e7eef3; }
+}
+
+.fleet.fleet-maintenance > .fleet-header { align-items:center; }
+.fleet.fleet-maintenance > .fleet-header h1 {
+  margin:0 0 5px;
+  font-size:clamp(26px,4vw,34px);
+  letter-spacing:-.035em;
+}
+.fleet.fleet-maintenance > .fleet-header .fleet-actions { gap:8px; }
+.fleet .fleet-summary {
+  margin-bottom:16px;
+  overflow:hidden;
+  border:1px solid #d7e2e9;
+  border-radius:12px;
+  background:#fff;
+}
+.fleet .fleet-summary h2 {
+  margin:0;
+  padding:12px 16px;
+  border-bottom:1px solid #e3ebf1;
+  font-size:14px;
+  font-weight:700;
+}
+.fleet .fleet-summary .fleet-stats {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  margin:0;
+}
+.fleet .fleet-summary .fleet-stats .fleet-metric {
+  gap:4px;
+  padding:13px 16px;
+  border:0;
+  border-radius:0;
+}
+.fleet .fleet-summary .fleet-stats .fleet-metric + .fleet-metric {
+  border-inline-start:1px solid #e3ebf1;
+}
+.fleet .fleet-summary button .fleet-metric-label { padding-inline-end:18px; }
+.fleet .fleet-summary .fleet-metric strong { font-size:25px; line-height:1.2; }
+.fleet .fleet-summary [data-tone="amber"] strong { color:#8a4b08; }
+.fleet .fleet-summary [data-tone="red"] strong { color:#b42332; }
+.fleet .fleet-summary button:focus-visible { outline:2px solid #2563eb; outline-offset:-3px; }
+@media (max-width:639px) {
+  .fleet .fleet-summary .fleet-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fleet .fleet-summary .fleet-stats .fleet-metric:nth-child(odd) { border-inline-start:0; }
+  .fleet .fleet-summary .fleet-stats .fleet-metric:nth-child(n+3) { border-block-start:1px solid #e3ebf1; }
 }
 </style>
 </head>
