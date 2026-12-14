@@ -1346,7 +1346,6 @@ const portalPages={
 function portalIcon(name) {
     const h=b.createElement;
     const paths={
-      database:"M4 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0",
       moon:"M21 12.8A9.2 9.2 0 0 1 11.2 3 9.2 9.2 0 1 0 21 12.8Z",
       sun:"M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
       fuel:"M3 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M2 21h12M3 10h10m0 3h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V8l-4-4m2 2v3h2",
@@ -1434,7 +1433,6 @@ function PortalShell({open,onOpen,onClose,view,role,orders,incidents,onNavigate,
         h("footer",null,iconButton("Ajuda","help",show("Ajuda")),iconButton("Sair","exit",show("Sessão local"))));
     const top=h("header",{className:"corp-top"},
         iconButton("Abrir menu","menu",onOpen,"mobile-only"),
-        h("button",{className:"corp-env",onClick:show("Ambiente local"),"aria-label":"Ambiente local",title:"Ambiente local"},portalIcon("database"),h("span",null,"Ambiente local")),
         iconButton("Notificações","bell",show("Notificações"),"",pending.length>0&&h("i",null)),
         iconButton(themeLabel,dark?"sun":"moon",switchTheme),
         h("button",{className:"corp-user",title:"Perfil local · "+role,onClick:show("Sessão local")},h("i",null,portalIcon("user")),h("span",null,"Bem-vindo, ",h("strong",null,role))),
@@ -1447,7 +1445,6 @@ function PortalShell({open,onOpen,onClose,view,role,orders,incidents,onNavigate,
             const rows=Array.from(document.querySelectorAll(".corp-metric"),node=>[node.querySelector("span").textContent,node.querySelector("strong").textContent]);
             return h(b.Fragment,null,h("p",null,"Indicadores atuais de "+portalPages[view][0]),rows.map(([label,value])=>h("div",{className:"corp-report",key:label},label,h("strong",null,value))),h("button",{onClick:()=>portalDownload(portalPages[view][0],[["Indicador","Valor"],...rows])},portalIcon("download"),"Baixar CSV"));
         }
-        if(dialog==="Ambiente local")return h("p",null,"Os registros ficam neste navegador. O painel inclui dados de exemplo. A troca de banco de dados depende de uma conexão com o servidor.");
         if(dialog==="Sessão local")return h("p",null,"Perfil em uso — "+role+". Você pode mudar o perfil em Programação. Não há uma sessão autenticada para encerrar.");
         return h("p",null,"Abra Logística para escolher uma página. Na Programação, selecione uma etapa para filtrar as viagens. No Monitoramento, procure uma placa ou toque em um veículo para consultar a ordem abaixo do mapa. Use Limpar placa para voltar à frota.");
     }
@@ -3489,13 +3486,12 @@ body,button,select,textarea,input,table,.leaflet-container {font-family:var(--fo
 .corp-top button:hover {color:var(--link);background:var(--background)}
 .corp-top .corp-icon-btn {color:var(--muted)}
 .corp-top .corp-icon-btn i {position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:99px;background:#ef4444;border:1px solid var(--header)}
-.corp-env,.corp-user,.corp-date {display:flex;align-items:center;gap:11px;height:42px;font-weight:600}
-.corp-env {border:1px solid var(--border);border-radius:10px;padding:0 15px}
+.corp-user,.corp-date {display:flex;align-items:center;gap:11px;height:42px;font-weight:600}
 .corp-user,.corp-date {border-left:1px solid var(--border);padding:0 10px 0 clamp(14px,1.55vw,30px)}
 .corp-user {color:var(--text-secondary);font-weight:400}
 .corp-user strong {color:var(--copy);text-transform:uppercase}
 .corp-user i{display:grid;place-items:center;height:40px;width:40px;border-radius:50%;background:var(--blue-soft);color:var(--link);border:1px solid color-mix(in srgb,var(--info) 20%,transparent)}
-.corp-shell .corp-top :is(.corp-date,.corp-user,.corp-env) svg{width:19px;height:19px}
+.corp-shell .corp-top :is(.corp-date,.corp-user) svg{width:19px;height:19px}
 .corp-top .corp-icon-btn svg {width:24px;height:24px}
 .mobile-only {display:none}
 .corp-dialog {position:fixed;margin:auto;width:min(440px,92vw);border-radius:16px;box-shadow:0 14px 50px #08132733;background:var(--surface);color:var(--copy);border:1px solid var(--border)}
@@ -3685,8 +3681,7 @@ body,button,select,textarea,input,table,.leaflet-container {font-family:var(--fo
 }
 @media(max-width:767px){
  :root {--bar:58px;--gutter:16px;--gap:22px;--inset:15px;--space:10px;--round:13px}
- .corp-env span,.corp-date {display:none}
- .corp-env {padding:0 10px}
+ .corp-date {display:none}
  #root .corp-actions {justify-content:flex-end;gap:8px}
  #root .corp-actions :is(button,select) {font-size:14px;padding:8px 10px}
  #root .corp-actions .corp-back {padding-inline:0}
