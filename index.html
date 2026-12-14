@@ -346,10 +346,6 @@ function MonitoringTracking({ orders }) {
                 }, placeholder: "Ex.: RTA4E82", maxLength: 12 })),
             h("datalist", { id: "tracking-plates" }, plates.map(value => h("option", { key: value, value }))),
             h("button", { type: "submit", className: "portal-control portal-primary" }, "Buscar veículo"),
-            h("button", { type: "button", className: "portal-control", onClick: () => {
-                setRemote(null); setMessage(""); setActiveStop(null); setOrderId("");
-                setSearch({ plate: trackingDemo.plate, demo: true });
-            } }, "Ver demonstração"),
             (search || plate) && h("button", { type: "button", className: "portal-control", onClick: clearPlate }, "Limpar placa")),
         !search && h("div", { className: "tracking-result" },
             h("p", { role: "status", className: "tracking-status" }, fleetMessage ||
