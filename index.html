@@ -2135,6 +2135,32 @@ return(0,x.jsxs)(PortalShell,{open:i,onOpen:()=>a(true),onClose:()=>a(false),vie
         x.jsx("button",{className:"portal-control",onClick:re,children:"Limpar"})
       ]})]}),
 (0,x.jsxs)(`div`,{className:`overflow-x-auto`,children:[(0,x.jsxs)(`table`,{className:`w-full min-w-[1120px] border-collapse text-left`,children:[(0,x.jsx)(`thead`,{children:(0,x.jsxs)(`tr`,{className:`border-b border-[#d7e2e9] bg-[#e7f0f5] text-[9px] font-bold uppercase tracking-wider text-[#526d7f]`,children:[x.jsx("th",{children:x.jsx("input",{type:"checkbox","aria-label":"Selecionar página",checked:allChecked,onChange:event=>checkRows(orderPage.rows,event.target.checked)})}),(0,x.jsx)(`th`,{className:`px-5 py-3.5`,children:`Ordem`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5`,children:`Carregamento`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5`,children:`Veículo`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5`,children:`Fiscal`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5`,children:`Motorista`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5 text-center`,children:`NF`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5 text-center`,children:`Entregas`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5`,children:`Transporte`}),(0,x.jsx)(`th`,{className:`px-3 py-3.5`,children:`Documentação`}),(0,x.jsx)(`th`,{className:`px-5 py-3.5 text-right`,children:`Ações`})]})}),(0,x.jsx)(`tbody`,{className:`divide-y divide-slate-100`,children:orderPage.rows.map(e=>(0,x.jsxs)(`tr`,{onClick:()=>l(e),className:`cursor-pointer text-xs transition hover:bg-blue-50/30`,children:[x.jsx("td",{"data-label":"Selecionar",onClick:event=>event.stopPropagation(),children:x.jsx("input",{type:"checkbox","aria-label":"Selecionar "+e.id,checked:selected.includes(e.id),onChange:event=>checkRows([e],event.target.checked)})}),(0,x.jsxs)(`td`,{"data-label":"Ordem",className:`px-5 py-4`,children:[(0,x.jsx)(`p`,{className:`font-bold text-blue-700`,children:e.id}),(0,x.jsx)(`p`,{className:`mt-0.5 text-[10px] text-slate-400`,children:`Carga fracionada`})]}),(0,x.jsxs)(`td`,{"data-label":"Carregamento",className:`px-3 py-4`,children:[(0,x.jsx)(`p`,{className:`font-medium text-slate-700`,children:e.date}),(0,x.jsx)(`p`,{className:`mt-0.5 text-[10px] text-slate-400`,children:e.time})]}),(0,x.jsx)(`td`,{"data-label":"Veículo",className:`px-3 py-4`,children:(0,x.jsx)(`span`,{className:`rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-[11px] font-bold tracking-wider text-slate-700`,children:e.plate})}),(0,x.jsx)(`td`,{"data-label":"Transportadora",className:`max-w-[145px] px-3 py-4`,children:(0,x.jsx)(`p`,{className:`truncate font-medium text-slate-700`,children:e.carrier})}),(0,x.jsx)(`td`,{"data-label":"Motorista",className:`px-3 py-4`,children:(0,x.jsx)(`p`,{className:`font-medium text-slate-700`,children:e.driver})}),(0,x.jsx)(`td`,{"data-label":"NF",className:`px-3 py-4 text-center font-semibold text-slate-700`,children:e.invoices}),(0,x.jsx)(`td`,{"data-label":"Entregas",className:`px-3 py-4 text-center font-semibold text-slate-700`,children:e.deliveries}),(0,x.jsx)(`td`,{"data-label":"Transporte",className:`px-3 py-4`,children:(0,x.jsx)(ge,{status:e.status})}),(0,x.jsx)(`td`,{"data-label":"Documentação",className:`px-3 py-4`,children:(0,x.jsxs)(`span`,{className:`inline-flex items-center gap-1.5 text-[11px] font-semibold ${e.documentation===`Completa`?`text-emerald-700`:`text-amber-700`}`,children:[(0,x.jsx)(O,{name:e.documentation===`Completa`?`check`:`clock`,className:`h-3.5 w-3.5`}),e.documentation]})}),(0,x.jsx)(`td`,{"data-label":"Ações",className:`px-5 py-4 text-right`,children:(0,x.jsx)(`button`,{onClick:t=>{t.stopPropagation(),l(e)},className:`rounded-lg border border-slate-200 p-1.5 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700`,"aria-label":`Ver ${e.id}`,children:(0,x.jsx)(O,{name:`chevron`,className:`h-4 w-4`})})})]},e.id))})]}),T.length===0&&(0,x.jsxs)(`div`,{className:`py-14 text-center`,children:[(0,x.jsx)(O,{name:`search`,className:`mx-auto mb-3 h-7 w-7 text-slate-300`}),(0,x.jsx)(`p`,{className:`text-sm font-semibold text-slate-600`,children:`Nenhuma ordem encontrada`}),(0,x.jsx)(`button`,{onClick:re,className:`mt-2 text-xs font-semibold text-blue-600`,children:`Limpar filtros`})]})]}),x.jsx(PortalPager,{page:orderPage})]}),(0,x.jsx)(MonitoringTracking,{orders,routeVersion,renderDetails:renderOrderDetails})]})]}),orderEditor&&(0,x.jsx)(PortalOrderForm,{order:orderEditor.id?orderEditor:null,orders,blockedIds:removed,onSave:saveOrder,onClose:()=>setOrderEditor(null)}),c&&!orderEditor&&renderOrderDetails(c,()=>l(null))]})}function be({label:e,value:t,onChange:n,options:r}){return(0,x.jsxs)(`label`,{children:[(0,x.jsx)(`span`,{className:`mb-1.5 block text-[10px] font-semibold text-slate-500`,children:e}),(0,x.jsxs)(`select`,{value:t,onChange:e=>n(e.target.value),className:`h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-600 outline-none focus:border-blue-500`,children:[(0,x.jsx)(`option`,{value:``,children:`Todos`}),r.map(e=>(0,x.jsx)(`option`,{children:e},e))]})]})}y.createRoot(document.getElementById(`root`)).render((0,x.jsx)(b.StrictMode,{children:(0,x.jsx)(ye,{})}));
+// A data de conclusão é a fonte do prazo, inclusive ao corrigir ou excluir um registro.
+function preventiveDue(service) {
+    if (service?.type !== "Preventiva" || service.status !== "Concluída" || !service.completed) return "";
+    const date = new Date(service.completed + "T00:00:00Z");
+    if (!Number.isFinite(date.getTime())) return "";
+    date.setUTCDate(date.getUTCDate() + 180);
+    return date.toISOString().slice(0,10);
+}
+function fleetDecimal(raw) {
+    const value = String(raw ?? "").trim();
+    if (!value) return NaN;
+    const normalized = /^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(value) ? value.replaceAll(".", "") : value;
+    if (!/^(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})$/.test(normalized)) return NaN;
+    const amount = Number(normalized.replace(",", "."));
+    return amount <= Number.MAX_SAFE_INTEGER / 100 ? amount : NaN;
+}
+function decimalProps(name,value,required=false) {
+    const money = name==="total" || name==="cost";
+    const format = n=>n.toLocaleString("pt-BR",{useGrouping:false,minimumFractionDigits:money?2:0,maximumFractionDigits:2});
+    return {name,required,type:"text",inputMode:"decimal",placeholder:money?"0,00":"Ex. 1234,50",
+        defaultValue:value==null||value===""?"":format(Number(value)),
+        onBlur:event=>{
+            const n=fleetDecimal(event.target.value);
+            if(Number.isFinite(n))event.target.value=format(n);
+        }};
+}
 function fleetReviewAlert(vehicle, today, formatDistance) {
     const days = vehicle.reviewDate ? Math.round((Date.parse(vehicle.reviewDate) - Date.parse(today)) / 86400000) : null;
     const km = vehicle.reviewKm == null ? null : vehicle.reviewKm - vehicle.odometer;
@@ -2225,15 +2251,33 @@ function FleetMaintenance() {
         setVehicleFilter(vehicleId);
     };
     const today = dateNow();
+    const latest = React.useMemo(()=>{
+        const map = new Map();
+        for (const service of data.services) {
+            const due = preventiveDue(service);
+            if (due && due > (map.get(service.vehicleId)?.due || ""))
+                map.set(service.vehicleId,{due,completed:service.completed});
+        }
+        return map;
+    },[data.services]);
+    const reviewFor = vehicle=>{
+        const auto = latest.get(vehicle.id);
+        const manual = vehicle.reviewDate;
+        const date = auto && !(manual > auto.completed && manual < auto.due) ? auto.due : manual;
+        const alert = fleetReviewAlert({...vehicle,reviewDate:date},today,km=>distance.format(km));
+        if(auto) alert.reasons.unshift("Preventiva · "+dateLabel(auto.due));
+        if(manual && date===manual && manual!==auto?.due) alert.reasons.unshift("Revisão · "+dateLabel(manual));
+        return alert;
+    };
     const sheetVehicle = data.vehicles.find((vehicle) => vehicle.id === vehicleSheetId);
     const sheetServices = sheetVehicle ? data.services.filter((service) => service.vehicleId === sheetVehicle.id)
         .sort((first, second) => (second.completed || second.date).localeCompare(first.completed || first.date)) : [];
-    const sheetReview = sheetVehicle && fleetReviewAlert(sheetVehicle, today, (km) => distance.format(km));
+    const sheetReview = sheetVehicle && reviewFor(sheetVehicle);
     const activeService = (service) => service.status === "Planejada" || service.status === "Em andamento";
     const overdue = (service) => activeService(service) && service.date < today;
     const vehicleStatus = (vehicle) => vehicle.status === "Inativo" ? "Inativo" :
         data.services.some((service) => service.vehicleId === vehicle.id && service.status === "Em andamento") ? "Em manutenção" : "Ativo";
-    const reviewFor = (vehicle) => fleetReviewAlert(vehicle, today, (km) => distance.format(km));
+    
     const visibleVehicles = data.vehicles.filter((vehicle) => (!reviewFilter || (vehicle.status === "Ativo" && reviewFor(vehicle).status === reviewFilter)) &&
         (!filter || filter === vehicleStatus(vehicle)) &&
         vehicleName(vehicle).toLocaleLowerCase("pt-BR").includes(query.trim().toLocaleLowerCase("pt-BR")));
@@ -2312,6 +2356,11 @@ function FleetMaintenance() {
             return;
         const fields = new FormData(event.currentTarget);
         const get = (name) => String(fields.get(name) ?? "").trim();
+        const km = get("odometer")==="" ? "" : fleetDecimal(get("odometer"));
+        const target = get("reviewKm")==="" ? null : fleetDecimal(get("reviewKm"));
+        const cost = get("cost")==="" ? 0 : fleetDecimal(get("cost"));
+        if ((km!==""&&!Number.isFinite(km))||(target!==null&&!Number.isFinite(target))||!Number.isFinite(cost))
+            return setError("Confira os valores e a quilometragem. Use até duas casas decimais, como 1234,56.");
         const id = form.id ?? ("id-" + Date.now() + "-" + Math.random().toString(36).slice(2));
         const upsert = (items, value) => form.id ? items.map((item) => item.id === id ? value : item) : [value, ...items];
         let next;
@@ -2329,8 +2378,8 @@ function FleetMaintenance() {
                 return setError("Conclua ou cancele as manutenções abertas antes de inativar o veículo.");
             }
             const vehicle = { id, plate, model: get("model"), category: get("category"), year: get("year"),
-                odometer: Number(get("odometer")), status: get("status"),
-                reviewDate: get("reviewDate"), reviewKm: get("reviewKm") === "" ? null : Number(get("reviewKm")) };
+                odometer: km, status: get("status"),
+                reviewDate: get("reviewDate"), reviewKm: target };
             next = { ...data, vehicles: upsert(data.vehicles, vehicle) };
         }
         else {
@@ -2353,8 +2402,8 @@ function FleetMaintenance() {
             }
             const service = { id, vehicleId: vehicle.id, type: get("type"), status, date: get("date"),
                 invoiceNumber: get("invoiceNumber"), invoiceAttachment: newInvoiceAttachment ?? form.invoiceAttachment,
-                description: get("description"), shop: get("shop"), odometer: get("odometer"),
-                cost: Number(get("cost")), completed: status === "Concluída" ? get("completed") : "" };
+                description: get("description"), shop: get("shop"), odometer: km,
+                cost, completed: status === "Concluída" ? get("completed") : "" };
             const vehicles = status === "Concluída" && service.odometer !== "" ?
                 data.vehicles.map((item) => item.id === vehicle.id ? { ...item, odometer: Math.max(item.odometer, Number(service.odometer)) } : item) : data.vehicles;
             next = { vehicles, services: upsert(data.services, service) };
@@ -2534,13 +2583,14 @@ function FleetMaintenance() {
                             React.createElement("td", {"data-label":"Ações",  className: "fleet-vehicle-actions" }, actionMenu(vehicle)));
                     }))) : React.createElement("table", null,
                     React.createElement("thead", null,
-                        React.createElement("tr", null, ["Veículo", "Serviço", "Tipo", "Agendada", "Conclusão", "Oficina", "Valor", "Nota fiscal", "Status", "Ações"].map((name) => React.createElement("th", { key: name, scope: "col" }, name)))),
+                        React.createElement("tr", null, ["Veículo", "Serviço", "Tipo", "Agendada", "Conclusão", "Vencimento", "Oficina", "Valor", "Nota fiscal", "Status", "Ações"].map((name) => React.createElement("th", { key: name, scope: "col" }, name)))),
                     React.createElement("tbody", null, fleetPage.rows.map((service) => React.createElement("tr", { key: service.id },
                         React.createElement("th", {"data-label":"Veículo",  scope: "row" }, data.vehicles.find((vehicle) => vehicle.id === service.vehicleId)?.plate),
                         React.createElement("td", {"data-label":"Serviço"}, service.description),
                         React.createElement("td", {"data-label":"Tipo"}, service.type),
                         React.createElement("td", {"data-label":"Agendada"}, dateLabel(service.date)),
                         React.createElement("td", {"data-label":"Conclusão"}, dateLabel(service.completed)),
+                        React.createElement("td", {"data-label":"Vencimento"},dateLabel(preventiveDue(service))),
                         React.createElement("td", {"data-label":"Oficina"}, service.shop || "—"),
                         React.createElement("td", {"data-label":"Valor"}, money.format(service.cost)),
                         React.createElement("td", {"data-label":"Nota fiscal"},
@@ -2585,7 +2635,7 @@ function FleetMaintenance() {
                         React.createElement("div", null,
                             React.createElement("dt", null, "Pr\u00F3xima revis\u00E3o"),
                             React.createElement("dd", null, badge(sheetReview.status)),
-                            sheetVehicle.reviewDate && React.createElement("dd", null, dateLabel(sheetVehicle.reviewDate)),
+                            
                             sheetVehicle.reviewKm != null && React.createElement("dd", null,
                                 distance.format(sheetVehicle.reviewKm),
                                 " km"),
@@ -2610,6 +2660,9 @@ function FleetMaintenance() {
                             React.createElement("div", null,
                                 React.createElement("dt", null, "Conclus\u00E3o"),
                                 React.createElement("dd", null, dateLabel(service.completed))),
+                            preventiveDue(service) && React.createElement("div",null,
+                                React.createElement("dt",null,"Vencimento da preventiva"),
+                                React.createElement("dd",null,dateLabel(preventiveDue(service)))) ,
                             React.createElement("div", null,
                                 React.createElement("dt", null, "Valor"),
                                 React.createElement("dd", null, money.format(service.cost))),
@@ -2626,17 +2679,22 @@ function FleetMaintenance() {
                         React.createElement("h2", { id: "fleet-form-title" }, form.kind === "vehicle" ?
                             form.id ? "Editar veículo" : "Cadastrar veículo" : form.id ? "Editar manutenção" : "Nova manutenção")),
                     React.createElement("button", { type: "button", "aria-label": "Fechar", disabled: saving, onClick: () => setForm(null) }, "\u00D7")),
-                React.createElement("form", { className: "fleet-form", onSubmit: save },
+                React.createElement("form", { className: "fleet-form", onSubmit: save, onChange:event=>{
+                    const {name,value}=event.target;
+                    if(form.kind==="service" && ["type","status","completed"].includes(name))
+                        setForm(previous=>({...previous,[name]:value}));
+                } },
                     form.kind === "vehicle" ? React.createElement(React.Fragment, null,
                         field("Placa", React.createElement("input", { autoFocus: true, name: "plate", required: true, maxLength: 8, defaultValue: form.plate })),
                         field("Categoria", select("category", ["Caminhão", "Cavalo mecânico", "Carreta", "Utilitário", "Outro"], form.category)),
                         field("Marca e modelo", React.createElement("input", { name: "model", required: true, maxLength: 80, defaultValue: form.model }), true),
                         field("Ano", React.createElement("input", { type: "number", name: "year", min: "1950", max: Number(today.slice(0, 4)) + 1, defaultValue: form.year })),
-                        field("Odômetro (km)", React.createElement("input", { type: "number", name: "odometer", min: "0", required: true, defaultValue: form.odometer ?? 0 })),
+                        field("Odômetro (km)", React.createElement("input", decimalProps("odometer", form.odometer, true))),
                         field("Status", select("status", vehicleStatuses, form.status ?? "Ativo"), true),
                         React.createElement("p", { className: "fleet-wide fleet-review-guide" }, "Pr\u00F3xima revis\u00E3o. Informe a data, o od\u00F4metro-alvo ou ambos. O alerta \u00E9 exibido a partir de 7 dias ou 1.000 km do limite."),
-                        field("Data da próxima revisão", React.createElement("input", { type: "date", name: "reviewDate", defaultValue: form.reviewDate })),
-                        field("Odômetro-alvo (km)", React.createElement("input", { type: "number", name: "reviewKm", min: "0", defaultValue: form.reviewKm ?? "" }))) : React.createElement(React.Fragment, null,
+                        latest.has(form.id) && React.createElement("p",{className:"fleet-wide preventive-deadline"},"Preventiva até "+dateLabel(latest.get(form.id).due)),
+                        field("Data da próxima revisão manual", React.createElement("input", { type: "date", name: "reviewDate", defaultValue: form.reviewDate })),
+                        field("Odômetro-alvo (km)", React.createElement("input", decimalProps("reviewKm", form.reviewKm)))) : React.createElement(React.Fragment, null,
                         field("Veículo", React.createElement("select", { autoFocus: true, name: "vehicleId", required: true, defaultValue: form.vehicleId },
                             React.createElement("option", { value: "" }, "Selecione um ve\u00EDculo"),
                             data.vehicles.filter((vehicle) => vehicle.status === "Ativo" || vehicle.id === form.vehicleId)
@@ -2644,10 +2702,13 @@ function FleetMaintenance() {
                         field("Tipo de manutenção", select("type", types, form.type)),
                         field("Status", select("status", statuses, form.status)),
                         field("Data agendada", React.createElement("input", { type: "date", required: true, name: "date", defaultValue: form.date ?? today })),
-                        field("Data de conclusão", React.createElement("input", { type: "date", name: "completed", max: today, defaultValue: form.completed })),
+                        field("Data de conclusão", React.createElement("input", { type: "date", name: "completed", max: today, required:form.status==="Concluída", defaultValue: form.completed })),
+                        (form.type??types[0])==="Preventiva" && form.status!=="Cancelada" && React.createElement("output",{className:"fleet-wide preventive-deadline","aria-live":"polite"},
+                            React.createElement("strong",null,"Vencimento da preventiva"),
+                            preventiveDue({...form,type:"Preventiva"}) ? dateLabel(preventiveDue({...form,type:"Preventiva"}))+" · 180 dias após a conclusão" : "O prazo de 180 dias começa na data de conclusão."),
                         field("Oficina ou fornecedor", React.createElement("input", { name: "shop", maxLength: 100, defaultValue: form.shop }), true),
-                        field("Odômetro no serviço (km)", React.createElement("input", { type: "number", name: "odometer", min: "0", defaultValue: form.odometer })),
-                        field("Valor do serviço (R$)", React.createElement("input", { type: "number", name: "cost", min: "0", step: ".01", defaultValue: form.cost })),
+                        field("Odômetro no serviço (km)", React.createElement("input", decimalProps("odometer", form.odometer))),
+                        field("Valor do serviço (R$)", React.createElement("input", decimalProps("cost", form.cost))),
                         field("Número da nota fiscal", React.createElement("input", { name: "invoiceNumber", inputMode: "numeric", maxLength: 44, defaultValue: form.invoiceNumber, placeholder: "Ex.: 000123" }), true),
                         field("Anexo da nota fiscal (PDF ou XML)", React.createElement("input", { name: "invoiceFile", type: "file", accept: ".pdf,.xml,application/pdf,application/xml,text/xml" }), true),
                         form.invoiceAttachment && React.createElement("p", { className: "fleet-wide fleet-invoice-current" },
@@ -2761,8 +2822,8 @@ function FleetFuel(){
   const fields=new FormData(event.currentTarget),get=name=>String(fields.get(name)??"").trim();
   const normalized=get("plate").toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(!/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(normalized))return setError("Informe uma placa válida.");
-  const liters=Number(get("liters")),total=Number(get("total")),odometer=Number(get("odometer"));
-  if(!Number.isFinite(liters)||liters<=0||!Number.isFinite(total)||total<=0||!Number.isFinite(odometer)||odometer<0)return setError("Confira os litros, o valor e o odômetro.");
+  const liters=fleetDecimal(get("liters")),total=fleetDecimal(get("total")),odometer=fleetDecimal(get("odometer"));
+  if(!Number.isFinite(liters)||liters<=0||!Number.isFinite(total)||total<=0||!Number.isFinite(odometer)||odometer<0)return setError("Confira os litros, o valor e o odômetro. Use até duas casas decimais, como 1234,56.");
   const record={id:form.id??`fuel-${Date.now()}-${Math.random().toString(36).slice(2)}`,plate:normalized,date:get("date"),fuel:get("fuel"),station:get("station"),liters,total,odometer};
   if(persist(form.id?records.map(item=>item.id===form.id?record:item):[record,...records]))setForm(null);
  };
@@ -2783,7 +2844,7 @@ function FleetFuel(){
    h("div",{className:"fleet-drawer-header"},h("h2",{id:"fuel-form-title"},form.id?"Editar abastecimento":"Registrar abastecimento"),h("button",{type:"button","aria-label":"Fechar",onClick:()=>setForm(null)},"×")),
    h("form",{className:"fleet-form",onSubmit:save},field("Placa","plate","text",{list:"fuel-vehicles",maxLength:8,autoFocus:true}),h("datalist",{id:"fuel-vehicles"},vehicles.map(vehicle=>h("option",{key:vehicle.id,value:vehicle.plate},vehicle.model))),field("Data","date","date"),
     h("label",null,"Combustível",h("select",{name:"fuel",defaultValue:form.fuel??"Diesel S10"},["Diesel S10","Diesel S500","Gasolina","Etanol","Outro"].map(name=>h("option",{key:name},name)))),
-    field("Posto","station","text",{maxLength:100}),field("Litros","liters","number",{min:.01,step:.01}),field("Valor total (R$)","total","number",{min:.01,step:.01}),field("Odômetro (km)","odometer","number",{min:0,step:1}),
+    field("Posto","station","text",{maxLength:100}),field("Litros","liters","text",decimalProps("liters",form.liters,true)),field("Valor total (R$)","total","text",decimalProps("total",form.total,true)),field("Odômetro (km)","odometer","text",decimalProps("odometer",form.odometer,true)),
     error&&h("p",{className:"fleet-wide fleet-error",role:"alert"},error),h("div",{className:"fleet-wide fleet-actions"},btn("Cancelar",()=>setForm(null)),h("button",{type:"submit",className:"fleet-primary"},"Salvar abastecimento"))))));
 }
 </script>
@@ -3813,7 +3874,10 @@ body,button,select,textarea,input,table,.leaflet-container {font-family:var(--fo
 
 
 </style>
-</head>
+<style>
+.preventive-deadline {display:grid;gap:4px;background:var(--blue-soft);color:var(--copy);padding:12px 14px;border-radius:10px;font-size:14px}
+.preventive-deadline strong {color:var(--link)}
+</style></head>
   <body>
     
     <div id="root"></div>
